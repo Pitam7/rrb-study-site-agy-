@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC (CEN 06/2026) — সম্পূর্ণ বাংলা প্রস্তুতি বই</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="icon-btn mobile-only" aria-label="মেনু খুলুন" title="সূচিপত্র মেনু">☰</button>
+      <a href="#README.md" class="brand" id="brandHome">
+        <span class="brand-badge">RRB NTPC</span>
+        <span class="brand-text">বাংলা প্রস্তুতি বই <small>CEN 06/2026 • ২৩ ডিসে</small></span>
+      </a>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="খুঁজুন (যেমন: BODMAS, ভিটামিন, ধারা ৩২, নোবেল) [/]"
+          autocomplete="off"
+        />
+        <button id="searchClear" class="search-clear hidden" aria-label="মুছুন">✕</button>
+      </div>
+      <div id="searchResults" class="search-results hidden" role="listbox"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <div id="countdownPill" class="pill pill-countdown" title="২৩ ডিসেম্বর ২০২৬, সকাল ৯:০০ পর্যন্ত বাকি সময়">
+        ⏳ <span id="countdownText">হিসাব হচ্ছে...</span>
+      </div>
+
+      <button id="timerBtn" class="pill pill-timer" title="ফোকাস স্টাডি টাইমার (ক্লিক করলে চালু/বিরতি, ডাবল-ক্লিক রিসেট)">
+        ⏱️ <span id="timerText">25:00</span>
+      </button>
+
+      <div class="font-controls" role="group" aria-label="ফন্টের আকার">
+        <button id="fontDown" class="icon-btn" title="লেখা ছোট করুন">A-</button>
+        <button id="fontUp" class="icon-btn" title="লেখা বড় করুন">A+</button>
+      </div>
+
+      <button id="themeToggle" class="icon-btn" title="দিন/রাত থিম পরিবর্তন">🌙</button>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebarBackdrop" class="backdrop hidden"></div>
+
+  <!-- Main 3-Column App Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="বইয়ের সূচিপত্র">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>📊 প্রস্তুতির অগ্রগতি</span>
+          <strong id="progressCount">০ / ২৬</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="sidebar-filters" role="tablist">
+          <button class="filter-chip active" data-filter="all">সব</button>
+          <button class="filter-chip" data-filter="pending">বাকি আছে</button>
+          <button class="filter-chip" data-filter="bookmarked">বুকমার্ক ★</button>
+        </div>
+      </div>
+
+      <div class="quick-jumps">
+        <button class="quick-btn" data-path="00_Roadmap_and_PYQ_Analysis/02_10_Days_Crash_Roadmap.md">🗓️ ১০ দিনের রুটিন</button>
+        <button class="quick-btn" data-path="01_Mathematics/08_Master_Formula_Sheet.md">📐 মহা-সূত্র</button>
+        <button class="quick-btn" data-path="03_General_Awareness/09_Current_Affairs_2026_High_Yield.md">⚡ ২০২৬ কারেন্ট</button>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+    </aside>
+
+    <!-- Main Content Pane -->
+    <main id="readerPane" class="reader-pane">
+      <div class="chapter-toolbar">
+        <div class="breadcrumb" id="breadcrumb">সূচিপত্র</div>
+        <div class="toolbar-buttons">
+          <span id="priorityBadge" class="priority-badge">⭐⭐⭐</span>
+          <button id="bookmarkBtn" class="action-btn" title="গুরুত্বপূর্ণ হিসেবে বুকমার্ক করুন">☆ বুকমার্ক</button>
+          <button id="completeBtn" class="action-btn action-complete" title="এই অধ্যায় পড়া শেষ হলে চিহ্ন দিন">○ পড়া সম্পন্ন</button>
+          <button id="printBtn" class="action-btn" title="এই অধ্যায় প্রিন্ট বা PDF সেভ করুন">🖨️</button>
+        </div>
+      </div>
+
+      <article id="bookContent" class="book-content"></article>
+
+      <nav class="chapter-pager" aria-label="অধ্যায় পরিবর্তন">
+        <button id="prevChapter" class="pager-btn">
+          <span class="pager-dir">⬅️ আগের অধ্যায়</span>
+          <span id="prevTitle" class="pager-title">—</span>
+        </button>
+        <button id="nextChapter" class="pager-btn pager-next">
+          <span class="pager-dir">পরের অধ্যায় ➡️</span>
+          <span id="nextTitle" class="pager-title">—</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- Right In-Page TOC -->
+    <aside class="toc-pane" aria-label="এই অধ্যায়ের সূচি">
+      <div class="toc-box">
+        <div class="toc-title">📌 এই অধ্যায়ের বিষয়বস্তু</div>
+        <ul id="inPageToc" class="toc-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <button id="scrollTopBtn" class="scroll-top hidden" title="ওপরে যান">⬆</button>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
